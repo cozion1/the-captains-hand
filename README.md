@@ -59,3 +59,7 @@ The code was written with Claude Code (Anthropic). The drawings were made with G
 ## License
 
 The code is under the MIT License (see `LICENSE`). The MIT License does not cover the drawings in `art/` and the recordings in `voice/`.
+
+## How we used AI
+
+The file [AI_SHOWCASE.md](AI_SHOWCASE.md) tells how the game was made with AI tools, and where they got it wrong.
