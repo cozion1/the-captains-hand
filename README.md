@@ -54,7 +54,7 @@ The number is the grade, from 0 (Beginner) to 4 (Expert). For each kind of playe
 
 ## How it was made
 
-The code was written with Claude Code (Anthropic). The drawings were made with Google's Gemini image model. The Hebrew help voice was recorded with Microsoft's neural voice he-IL-HilaNeural, through the open-source package edge-tts. The teammates, their names and the team are made up for this game.
+The code was written with Claude Code (Anthropic). The drawings were made with Google's Gemini image model. The Hebrew help answers are MP3 files that the project generated in advance with Google's Gemini text-to-speech (voice Kore), through the paid Gemini API. The teammates, their names and the team are made up for this game.
 
 ## License
 
