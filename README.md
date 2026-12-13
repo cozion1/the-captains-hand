@@ -29,6 +29,8 @@ The goal is to reach 1,000 points. There is no time limit: the time the player t
 
 There is nothing to install and no server. Download the repository and open `index.html` in Chrome or Edge.
 
+For a live best-times board on a second monitor, open `board.html` in another window of the same browser, from the same folder or address as the game, and drag that window to the second monitor. The board reads the times the game saves in that browser.
+
 To check how hard each grade is, `bots.mjs` lets computer players play the game many times. It needs Node.js:
 
 ```
