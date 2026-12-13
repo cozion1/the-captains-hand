@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>היד של הקפטן</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=31">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+  <div id="shade"></div>
+  <div id="team"></div>
+  <svg id="guide" viewBox="0 0 1600 900"><circle id="ring" r="300"/><path id="between"/><path id="bolt"/></svg>
+  <div id="fx"></div>
+  <div id="hud">
+    <div id="score">0</div><div id="combo"></div>
+    <div id="clock"><div></div></div>
+    
+  </div>
+  <div id="hand"><svg viewBox="0 0 120 190" width="120" height="190">
+    <path class="sleeve" d="M34 118 L86 118 L98 190 L22 190 Z"/>
+    <path class="skin" d="M36 122 C28 104 24 84 12 72 C4 62 16 52 25 60 L38 74 L34 24 C33 11 49 10 51 22 L56 62 L58 14 C58 1 74 1 74 14 L73 63 L82 23 C85 11 100 14 98 27 L89 70 L99 48 C104 37 117 43 113 55 C106 80 98 100 86 122 Z"/>
+  </svg></div>
+  <div id="breath"><i></i><div><span></span><b></b><small></small></div></div>
+  <div id="hint"></div>
+  <div id="card"></div>
+  <div id="help" hidden></div>
+  <div id="lvl" hidden></div>
+  <div id="steps" hidden><button id="easier"></button><button id="harder"></button><button id="give" hidden></button><button id="anew"></button></div>
+  <div id="corner"><button id="home"></button><button id="how"></button><button id="sound" title="קול">🔊</button><button id="lang">English</button></div>
+</div></div>
+<script src="sim.js?v=31"></script>
+<script src="voices.js?v=31"></script>
+<script src="help_he.js?v=31"></script>
+<script src="game.js?v=31"></script>
+</body>
+</html>
