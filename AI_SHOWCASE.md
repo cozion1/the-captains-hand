@@ -9,7 +9,8 @@ This file tells how the game was made: which AI tools did which part, where a pe
 | Who or what | What they did |
 |---|---|
 | Cozio | Chose the idea, played every version, said what was wrong ("too easy", "not enough time"), and made every decision |
-| Claude Code (Anthropic) | Wrote all the code, ran the tests, wrote the texts, and fixed what Cozio and the testers found |
+| Claude Code (Anthropic) | Wrote the code of the game itself, ran the tests, wrote the texts, and fixed what Cozio and the testers found |
+| Junie (JetBrains' AI coding agent), run from the Air agent panel inside WebStorm (JetBrains' code editor) | Built the best-times board for a second monitor, with its tests, from a task file Claude Code wrote. It did not write the game itself |
 | ChatGPT and Gemini | Gave a second opinion when the first two versions felt like a multiple-choice quiz |
 | Gemini image model (Google) | Drew the teammates and the background, for about $1.75 |
 | Gemini text-to-speech (Google) | Recorded the Hebrew voice that reads the answers on the game's "How to play" page |
@@ -44,4 +45,21 @@ This file tells how the game was made: which AI tools did which part, where a pe
 
 ## JetBrains
 
-We have not used WebStorm or the JetBrains AI tools yet. The next step of this project is to work in WebStorm with them, and we will fill in this section after that work.
+**Who is who.** Three JetBrains names appear below, and each does a different job:
+- **WebStorm** (version 2026.3.1) is JetBrains' code editor for web projects. Cozio opened the game's folder in it. Our license for it comes from the contest's All Products Pack, until 8 February 2027.
+- **Air** is the agent panel inside WebStorm: the place where you give a task to an AI agent and watch it work. Its default agent was Claude.
+- **Junie** is JetBrains' own AI coding agent. In Air, it did the work described here. It ran on JetBrains AI (workspace "JetBrains AI Ultimate", from the contest code), and the panel showed the model GPT-6.1 Terra.
+
+The whole game was written before 13 December 2026, with Claude Code, outside JetBrains tools. Junie did not write the game. The first and only feature built in JetBrains tools so far is the best-times board for a second monitor (`board.html`).
+
+**Why this feature.** At an event booth, the people waiting in line should see the best times. Until then the game showed them only on its end screen, after a round.
+
+**How the work went.**
+1. Claude Code wrote the task as a file, `tasks/board.md`, in the repository: what the board shows, where the game saves the times, and how to know the work is done.
+2. Cozio opened the project in WebStorm, clicked "Log In to JetBrains Account", and signed in in his browser. Claude Code switched the agent in Air from Claude to Junie, and Cozio clicked "Accept and Install" for Junie, which means agreeing to JetBrains' AI terms. Then Cozio typed `do tasks/board.md` into the panel (the panel showed it as "do board.md").
+3. Junie read the task and the game files, made a plan, and changed five files: it wrote `board.html`, `board.css`, `board.js`, seven tests in `tests/board.test.mjs`, and added two lines to the README. It ran the tests, saw that the English choice (`?lang=en`) changed only the time cards and not the header, fixed the header in `board.html` and `board.js`, and ran the tests again: all seven passed. The work took Junie about four minutes.
+4. Junie said it had no local browser, so it had not checked how the board looks or behaves on screen. Claude Code then opened the board in a browser and added a time from a second tab. The time showed on the board right away, the newest one was highlighted, the highlight went away after ten seconds, English worked with `?lang=en`, and there were no errors in the browser console. The board is also live at bezenai.com/cloud9-try/board.html. Claude Code changed one README line: the board must be opened in the same browser as the game and from the same folder or address, because it reads the times that browser saved.
+
+**Where a person or Claude Code had to step in.** Cozio signed in to JetBrains, accepted the JetBrains terms and typed the request in Air; only he can do those. Once, Junie asked to run `Stop-Process -Id 2552`, which stops a program on the computer. Claude Code checked: no process with that number existed, so Claude Code clicked "Skip" instead of approving it.
+
+The WebStorm project files (`.idea/`) are in the repository, except `workspace.xml`, which holds personal editor state and is left out.
